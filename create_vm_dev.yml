@@ -1,0 +1,129 @@
+---
+- hosts: localhost
+  gather_facts: false 
+  connection: local
+  vars_prompt:
+   - name: "vm_ip"
+     prompt: "Enter VM IP"
+     private: no
+     default: "172.20.1.24?"
+   - name: "vm_hostname"
+     prompt: "Enter VM hostname"
+     private: no
+     default: "node0?"
+   - name: "vcenter_hostname"
+     prompt: "Enter vcenter hostname"
+     private: no
+     default: "oakvcenter01.softchoice.com"
+   - name: "vm_template"
+     prompt: "Enter VM Template to use"
+     default: "Centos7Template1.1"
+     private: no
+   - name: "vcenter_user"
+     prompt: "Enter vcenter username"
+     default: "ttow"
+     private: no
+   - name: "vcenter_pass"
+     prompt: "Enter vcenter password"
+     private: yes
+ 
+  tasks:
+  - name: Templates from ./templates to ./cloudinit
+    template:
+      src: "{{ item }}"
+      dest: cloudinit/{{ item | basename | regex_replace('\.j2','') }}
+    with_fileglob:
+      templates/*
+    register: template
+  - name: Create the {{ vm_hostname }}.iso
+    command: genisoimage  -output {{ vm_hostname }}.iso -volid cidata -joliet -rock cloudinit/user-data cloudinit/meta-data cloudinit/network-config
+
+  - name: copy file to DS
+    vsphere_copy:
+      host: 'oakvcenter01.softchoice.com'
+      login: "{{ vcenter_user }}"
+      password: "{{ vcenter_pass }}"
+      src: "{{ vm_hostname }}.iso"
+      datacenter: OakvilleDev
+      datastore: Internal.Raid6
+      path: "ISOs/Centos7/Centos7ci.iso"
+      validate_certs: no
+    delegate_to: localhost
+
+
+  - name: Create a VM from a template
+    vmware_guest:
+      hostname: "{{ vcenter_hostname }}"
+      username: "{{ vcenter_user }}"
+      password: "{{ vcenter_pass }}"
+      validate_certs: no
+      name: "{{ vm_hostname }}"
+      state: poweredoff
+#      force: yes
+      guest_id: rhel7_64Guest
+      template: "{{ vm_template }}"
+      datacenter: OakvilleDev
+      annotation: "This VM {{ vm_hostname }} used template: {{ vm_template }} and was deployed by {{ vcenter_user }} with ansible using https://ttcloudsummit.visualstudio.com/_git/kpot?path=%2Fansible%2Fvcenter%2Fcreate_vm2.yml&version=GBmaster. Credentials are in LastPass/KPOT/WAF."
+      esxi_hostname: 'oakesxi04.softchoice.com'
+      folder: /KPOT-Shared
+      hardware:
+        memory_mb: '4096'
+        num_cpus: '4'
+        scsi: lsilogic
+      cdrom:
+        type: iso
+        iso_path: "[Internal.Raid6] ISOs/Centos7/Centos7ci.iso"
+      networks:
+      - name: 'VM Network'
+#        ip: '172.20.1.242'
+#        netmask: '255.255.255.0'
+#        gateway: '172.20.1.1'
+#        type: static
+      wait_for_ip_address: yes
+    delegate_to: localhost
+    register: deploy
+
+  - name: Resize disk
+    vmware_guest:
+      hostname: "{{ vcenter_hostname }}"
+      username: "{{ vcenter_user }}"
+      password: "{{ vcenter_pass }}"
+      validate_certs: no
+      name: "{{ vm_hostname }}"
+      state: present
+      disk:
+      - size_gb: "11"
+    delegate_to: localhost
+
+  - name: power on VM
+    vmware_guest:
+      hostname: "{{ vcenter_hostname }}"
+      username: "{{ vcenter_user }}"
+      password: "{{ vcenter_pass }}"
+      validate_certs: no
+      name: "{{ vm_hostname }}"
+      state: poweredon
+      wait_for_ip_address: yes
+    delegate_to: localhost
+
+  - name: sleep for 5 seconds and continue with play
+    wait_for:
+      timeout: 5
+    delegate_to: localhost
+  - name: Eject the cdrom
+    command: ssh -i ~/.ssh/scadmin.pem {{ vm_ip }} -l scadmin sudo eject
+
+  - name: Turn cloud-init off
+    command: ssh -i ~/.ssh/scadmin.pem {{ vm_ip }} -l scadmin sudo touch /etc/cloud/cloud-init.disabled
+
+  - name: Unattach the ISO mount from the VM
+    vmware_guest:
+      cdrom:
+        type: none
+      force: yes
+      hostname: "{{ vcenter_hostname }}"
+      username: "{{ vcenter_user }}"
+      password: "{{ vcenter_pass }}"
+      validate_certs: no
+      name: "{{ vm_hostname }}"
+

@@ -1,0 +1,12 @@
+#cloud-config
+users:
+  - default
+  - name: scadmin
+    gecos: Softchoice Administrator
+    sudo: ["ALL=(ALL) NOPASSWD:ALL"]
+    groups: wheel,adm,systemd-journal
+    ssh_pwauth: True
+    ssh_authorized_keys:
+      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDNDCgeS/5lY5L0xFXe6VoEWi+QFbzXBnhhfMzrBd/QhCybcthxSLVAPZI5LJcuWcpv9Dz9+DbeiF5qH15YHYax+H7nwagvECU+/NuqpkL94hv2ImKsI+SXadcZ14Kozt309rEVf/fnkajY72ITCPdhFpMPEMvHaaXUeZtqNRYaS9y5WB11mZbiqRUahCjvvxWvrJMOkIm/AJdv6Y/nHG+jCEuEM7XV/hsugG4iVEjfK6uBvBmNBBsdnJyZsJb7bxb6egJ3bLXFbhFA7gWZtDv3G3UKfFrzx6dE2Y/fziDTnyT3EuUyjRfuz6htOz+fTaHAY9LeiDZLcX2IbgIB8ZaP ttow@scdev
+
+

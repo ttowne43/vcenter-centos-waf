@@ -1,0 +1,125 @@
+---
+- hosts: localhost
+  gather_facts: false 
+  connection: local
+  vars_prompt:
+   - name: "vm_ip"
+     prompt: "Enter VM IP"
+     private: no
+     default: "192.168.251.1?"
+   - name: "vm_hostname"
+     prompt: "Enter VM hostname"
+     private: no
+     default: "oak-ktsc-waf0?"
+   - name: "vcenter_hostname"
+     prompt: "Enter vcenter hostname"
+     private: no
+     default: "oak-ktsc-vc01.serinf.com"
+   - name: "vm_template"
+     prompt: "Enter VM Template to use"
+     default: "Centos7Template1.2"
+     private: no
+   - name: "vcenter_user"
+     prompt: "Enter vcenter username"
+     default: "svc_ansible@serinf.com"
+     private: no
+   - name: "vcenter_pass"
+     prompt: "Enter vcenter password"
+     private: yes
+ 
+  tasks:
+  - name: Templates from ./templates to ./cloudinit for user-data, meta-data and network-config
+    template:
+      src: "{{ item }}"
+      dest: cloudinit/{{ item | basename | regex_replace('\.j2','') }}
+    with_fileglob:
+      templates/*
+    register: template
+  - name: Create the {{ vm_hostname }}.iso
+    command: genisoimage  -output {{ vm_hostname }}.iso -volid cidata -joliet -rock cloudinit/user-data cloudinit/meta-data cloudinit/network-config
+
+  - name: copy file to DS
+    vsphere_copy:
+      host: "{{ vcenter_hostname }}"
+      login: "{{ vcenter_user }}"
+      password: "{{ vcenter_pass }}"
+      src: "{{ vm_hostname }}.iso"
+      datacenter: OAC-KTSC
+      datastore: NetApp-SVM1-LUN1
+      path: "ISO/svc_ansible/Centos7ci.iso"
+      validate_certs: no
+    delegate_to: localhost
+
+
+  - name: Create a VM from a template
+    vmware_guest:
+      hostname: "{{ vcenter_hostname }}"
+      username: "{{ vcenter_user }}"
+      password: "{{ vcenter_pass }}"
+      validate_certs: no
+      name: "{{ vm_hostname }}"
+      state: poweredoff
+#      force: yes
+      guest_id: rhel7_64Guest
+      template: "{{ vm_template }}"
+      datacenter: OAK-KTSC
+      annotation: "This VM {{ vm_hostname }} used template: {{ vm_template }} and was deployed by {{ vcenter_user }} with ansible using https://keystoneplatform.visualstudio.com/Keystone%20Platform%20Team/_git/200-16658#path=%2Fcreate_vm.yml&version=GBmaster. Credentials are in LastPass/KPOT/Centos 7 image."
+      esxi_hostname: 'oakesxi03.serinf.com'
+      folder: "/KTSC/System Management"
+      hardware:
+        memory_gb: '16'
+        num_cpus: '4'
+        scsi: lsilogic
+      cdrom:
+        type: iso
+        iso_path: "[NetApp-SVM1-LUN1] ISO/svc_ansible/Centos7ci.iso"
+      networks:
+      - name: 'Server_MGMT'
+      wait_for_ip_address: no
+    delegate_to: localhost
+    register: deploy
+
+  - name: Resize disk
+    vmware_guest:
+      hostname: "{{ vcenter_hostname }}"
+      username: "{{ vcenter_user }}"
+      password: "{{ vcenter_pass }}"
+      validate_certs: no
+      name: "{{ vm_hostname }}"
+      state: present
+      disk:
+      - size_gb: "100"
+    delegate_to: localhost
+
+  - name: power on VM
+    vmware_guest:
+      hostname: "{{ vcenter_hostname }}"
+      username: "{{ vcenter_user }}"
+      password: "{{ vcenter_pass }}"
+      validate_certs: no
+      name: "{{ vm_hostname }}"
+      state: poweredon
+      wait_for_ip_address: yes
+    delegate_to: localhost
+
+  - name: sleep for 5 seconds and continue with play
+    wait_for:
+      timeout: 5
+    delegate_to: localhost
+  - name: Eject the cdrom
+    command: ssh -i ~/.ssh/scadmin.pem {{ vm_ip }} -l scadmin sudo eject
+
+  - name: Turn cloud-init off
+    command: ssh -i ~/.ssh/scadmin.pem {{ vm_ip }} -l scadmin sudo touch /etc/cloud/cloud-init.disabled
+
+  - name: Unattach the ISO mount from the VM
+    vmware_guest:
+      cdrom:
+        type: none
+      force: yes
+      hostname: "{{ vcenter_hostname }}"
+      username: "{{ vcenter_user }}"
+      password: "{{ vcenter_pass }}"
+      validate_certs: no
+      name: "{{ vm_hostname }}"
+
