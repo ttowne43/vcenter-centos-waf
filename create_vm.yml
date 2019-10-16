@@ -91,6 +91,17 @@
       - size_gb: "70"
     delegate_to: localhost
 
+  - name: Mount the config ISO to the VM
+    vmware_guest:
+      cdrom:
+        type: iso
+        iso_path: "[NetApp-SVM1-LUN1] ISO/svc_ansible/Centos7ci.iso"
+      hostname: "{{ vcenter_hostname }}"
+      username: "{{ vcenter_user }}"
+      password: "{{ vcenter_pass }}"
+      validate_certs: no
+      name: "{{ vm_hostname }}"
+
   - name: power on VM
     vmware_guest:
       hostname: "{{ vcenter_hostname }}"
