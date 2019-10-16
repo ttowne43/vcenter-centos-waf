@@ -134,3 +134,12 @@
       validate_certs: no
       name: "{{ vm_hostname }}"
 
+  - name: Install cloud-utils-growpart
+    command: ssh {{ vm_ip }} -l scadmin sudo yum install cloud-utils-growpart -y      
+    ignore_errors: yes 
+  - name: Extend the root Partition
+    command: ssh {{ vm_ip }} -l scadmin sudo growpart /dev/sda 2
+    ignore_errors: yes
+  - name: Extend the root FS
+    command: ssh {{ vm_ip }} -l scadmin sudo xfs_growfs /
+    ignore_errors: yes  
