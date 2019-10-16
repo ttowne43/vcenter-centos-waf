@@ -1,0 +1,214 @@
+<pre>[scadmin@oak-ktsc-auto 200-16838]$ ansible-playbook create_vm.yml 
+<font color="#AD7FA8"><b> [WARNING]: provided hosts list is empty, only localhost is available. Note that the implicit localhost does</b></font>
+<font color="#AD7FA8"><b>not match &apos;all&apos;</b></font>
+
+Enter VM IP [192.168.251.1?]: 192.168.251.16
+Enter VM hostname [tor-ktsc-waf0?]: tor-ktsc-waf03
+Enter vcenter hostname [tor-ktsc-vc01.serinf.com]: 
+Enter VM Template to use [Centos7Template1.2]: 
+Enter vcenter username [svc_ansible@serinf.com]: 
+Enter vcenter password: 
+
+PLAY [localhost] ********************************************************************************************
+
+TASK [Templates from ./templates to ./cloudinit for user-data, meta-data and network-config] ****************
+<font color="#C4A000">changed: [localhost] =&gt; (item=/home/scadmin/200-16838/templates/meta-data.j2)</font>
+<font color="#C4A000">changed: [localhost] =&gt; (item=/home/scadmin/200-16838/templates/serinfnetwork-config.j2)</font>
+<font color="#C4A000">changed: [localhost] =&gt; (item=/home/scadmin/200-16838/templates/network-config.j2)</font>
+
+TASK [Create the tor-ktsc-waf03.iso] ************************************************************************
+<font color="#C4A000">changed: [localhost]</font>
+
+TASK [copy file to DS] **************************************************************************************
+<font color="#C4A000">changed: [localhost -&gt; localhost]</font>
+
+TASK [Create a VM from a template] **************************************************************************
+<font color="#C4A000">changed: [localhost -&gt; localhost]</font>
+
+TASK [Resize disk] ******************************************************************************************
+<font color="#C4A000">changed: [localhost -&gt; localhost]</font>
+
+TASK [Mount the config ISO to the VM] ***********************************************************************
+<font color="#4E9A06">ok: [localhost]</font>
+
+TASK [power on VM] ******************************************************************************************
+<font color="#C4A000">changed: [localhost -&gt; localhost]</font>
+
+TASK [sleep for 5 seconds and continue with play] ***********************************************************
+<font color="#4E9A06">ok: [localhost -&gt; localhost]</font>
+
+TASK [Eject the cdrom] **************************************************************************************
+<font color="#C4A000">changed: [localhost]</font>
+
+TASK [Turn cloud-init off] **********************************************************************************
+<font color="#C4A000">changed: [localhost]</font>
+
+TASK [Unattach the ISO mount from the VM] *******************************************************************
+<font color="#C4A000">changed: [localhost]</font>
+
+TASK [Install cloud-utils-growpart] *************************************************************************
+<font color="#C4A000">changed: [localhost]</font>
+
+TASK [Extend the root Partition] ****************************************************************************
+<font color="#C4A000">changed: [localhost]</font>
+
+TASK [Extend the root FS] ***********************************************************************************
+<font color="#C4A000">changed: [localhost]</font>
+
+PLAY RECAP **************************************************************************************************
+<font color="#C4A000">localhost</font>                  : <font color="#4E9A06">ok=14  </font> <font color="#C4A000">changed=12  </font> unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+[scadmin@oak-ktsc-auto 200-16838]$ 
+[scadmin@oak-ktsc-auto 200-16838]$ 
+[scadmin@oak-ktsc-auto 200-16838]$ ansible-playbook create_vm.yml 
+<font color="#AD7FA8"><b> [WARNING]: provided hosts list is empty, only localhost is available. Note that the implicit localhost does</b></font>
+<font color="#AD7FA8"><b>not match &apos;all&apos;</b></font>
+
+Enter VM IP [192.168.251.1?]: 192.168.251.17
+Enter VM hostname [tor-ktsc-waf0?]: tor-ktsc-waf04
+Enter vcenter hostname [tor-ktsc-vc01.serinf.com]: 
+Enter VM Template to use [Centos7Template1.2]: 
+Enter vcenter username [svc_ansible@serinf.com]: 
+Enter vcenter password: 
+
+PLAY [localhost] ********************************************************************************************
+
+TASK [Templates from ./templates to ./cloudinit for user-data, meta-data and network-config] ****************
+<font color="#C4A000">changed: [localhost] =&gt; (item=/home/scadmin/200-16838/templates/meta-data.j2)</font>
+<font color="#C4A000">changed: [localhost] =&gt; (item=/home/scadmin/200-16838/templates/serinfnetwork-config.j2)</font>
+<font color="#C4A000">changed: [localhost] =&gt; (item=/home/scadmin/200-16838/templates/network-config.j2)</font>
+
+TASK [Create the tor-ktsc-waf04.iso] ************************************************************************
+<font color="#C4A000">changed: [localhost]</font>
+
+TASK [copy file to DS] **************************************************************************************
+<font color="#C4A000">changed: [localhost -&gt; localhost]</font>
+
+TASK [Create a VM from a template] **************************************************************************
+<font color="#C4A000">changed: [localhost -&gt; localhost]</font>
+
+TASK [Resize disk] ******************************************************************************************
+<font color="#C4A000">changed: [localhost -&gt; localhost]</font>
+
+TASK [Mount the config ISO to the VM] ***********************************************************************
+<font color="#4E9A06">ok: [localhost]</font>
+
+TASK [power on VM] ******************************************************************************************
+<font color="#C4A000">changed: [localhost -&gt; localhost]</font>
+
+TASK [sleep for 5 seconds and continue with play] ***********************************************************
+<font color="#4E9A06">ok: [localhost -&gt; localhost]</font>
+
+TASK [Eject the cdrom] **************************************************************************************
+<font color="#C4A000">changed: [localhost]</font>
+
+TASK [Turn cloud-init off] **********************************************************************************
+<font color="#C4A000">changed: [localhost]</font>
+
+TASK [Unattach the ISO mount from the VM] *******************************************************************
+<font color="#C4A000">changed: [localhost]</font>
+
+TASK [Install cloud-utils-growpart] *************************************************************************
+<font color="#C4A000">changed: [localhost]</font>
+
+TASK [Extend the root Partition] ****************************************************************************
+<font color="#C4A000">changed: [localhost]</font>
+
+TASK [Extend the root FS] ***********************************************************************************
+<font color="#C4A000">changed: [localhost]</font>
+
+PLAY RECAP **************************************************************************************************
+<font color="#C4A000">localhost</font>                  : <font color="#4E9A06">ok=14  </font> <font color="#C4A000">changed=12  </font> unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+[scadmin@oak-ktsc-auto 200-16838]$ vim hosts 
+[scadmin@oak-ktsc-auto 200-16838]$ cat main.yml 
+---
+  - import_playbook: waf.yml  
+  - import_playbook: patch.yml
+  - import_playbook: harden.yml
+[scadmin@oak-ktsc-auto 200-16838]$ vim harden.yml
+[scadmin@oak-ktsc-auto 200-16838]$ vim harden.yml
+[scadmin@oak-ktsc-auto 200-16838]$ ansible-playbook -i hosts main.yml 
+
+PLAY [waf] **************************************************************************************************
+
+TASK [set timezone to America/Toronto] **********************************************************************
+<font color="#4E9A06">ok: [192.168.250.17]</font>
+<font color="#4E9A06">ok: [192.168.250.16]</font>
+<font color="#4E9A06">ok: [192.168.251.16]</font>
+<font color="#4E9A06">ok: [192.168.251.17]</font>
+
+TASK [Copy rpm files] ***************************************************************************************
+<font color="#4E9A06">ok: [192.168.250.16] =&gt; (item=/home/scadmin/artifacts/nginx-modsecurity3-centos7-3.0.3-1.x86_64.rpm)</font>
+<font color="#C4A000">changed: [192.168.250.17] =&gt; (item=/home/scadmin/artifacts/nginx-modsecurity3-centos7-3.0.3-1.x86_64.rpm)</font>
+<font color="#4E9A06">ok: [192.168.250.16] =&gt; (item=/home/scadmin/artifacts/nginx-modsecurity3-centos7-3.0.3-2.x86_64.rpm)</font>
+<font color="#C4A000">changed: [192.168.251.16] =&gt; (item=/home/scadmin/artifacts/nginx-modsecurity3-centos7-3.0.3-1.x86_64.rpm)</font>
+<font color="#C4A000">changed: [192.168.250.17] =&gt; (item=/home/scadmin/artifacts/nginx-modsecurity3-centos7-3.0.3-2.x86_64.rpm)</font>
+<font color="#4E9A06">ok: [192.168.250.16] =&gt; (item=/home/scadmin/artifacts/nimsoft-robot.x86_64.rpm)</font>
+<font color="#C4A000">changed: [192.168.251.17] =&gt; (item=/home/scadmin/artifacts/nginx-modsecurity3-centos7-3.0.3-1.x86_64.rpm)</font>
+<font color="#C4A000">changed: [192.168.250.17] =&gt; (item=/home/scadmin/artifacts/nimsoft-robot.x86_64.rpm)</font>
+<font color="#C4A000">changed: [192.168.251.16] =&gt; (item=/home/scadmin/artifacts/nginx-modsecurity3-centos7-3.0.3-2.x86_64.rpm)</font>
+<font color="#C4A000">changed: [192.168.251.17] =&gt; (item=/home/scadmin/artifacts/nginx-modsecurity3-centos7-3.0.3-2.x86_64.rpm)</font>
+<font color="#C4A000">changed: [192.168.251.16] =&gt; (item=/home/scadmin/artifacts/nimsoft-robot.x86_64.rpm)</font>
+<font color="#C4A000">changed: [192.168.251.17] =&gt; (item=/home/scadmin/artifacts/nimsoft-robot.x86_64.rpm)</font>
+
+TASK [Install Common apps] **********************************************************************************
+<font color="#4E9A06">ok: [192.168.250.16]</font>
+<font color="#C4A000">changed: [192.168.251.17]</font>
+<font color="#C4A000">changed: [192.168.251.16]</font>
+<font color="#C4A000">changed: [192.168.250.17]</font>
+
+TASK [Install waf apps] *************************************************************************************
+<font color="#4E9A06">ok: [192.168.250.16]</font>
+<font color="#C4A000">changed: [192.168.251.17]</font>
+<font color="#C4A000">changed: [192.168.251.16]</font>
+<font color="#C4A000">changed: [192.168.250.17]</font>
+
+TASK [Install Nimsoft robot] ********************************************************************************
+<font color="#4E9A06">ok: [192.168.250.16]</font>
+<font color="#C4A000">changed: [192.168.250.17]</font>
+<font color="#C4A000">changed: [192.168.251.17]</font>
+<font color="#C4A000">changed: [192.168.251.16]</font>
+
+PLAY [all] **************************************************************************************************
+
+TASK [Gathering Facts] **************************************************************************************
+<font color="#4E9A06">ok: [192.168.250.17]</font>
+<font color="#4E9A06">ok: [192.168.250.16]</font>
+<font color="#4E9A06">ok: [192.168.251.17]</font>
+<font color="#4E9A06">ok: [192.168.251.16]</font>
+
+TASK [.rpm upgrade server] **********************************************************************************
+<font color="#4E9A06">ok: [192.168.250.16]</font>
+<font color="#C4A000">changed: [192.168.251.17]</font>
+<font color="#C4A000">changed: [192.168.251.16]</font>
+<font color="#C4A000">changed: [192.168.250.17]</font>
+
+TASK [.deb do dist-upgrade] *********************************************************************************
+<font color="#06989A">skipping: [192.168.250.16]</font>
+<font color="#06989A">skipping: [192.168.250.17]</font>
+<font color="#06989A">skipping: [192.168.251.16]</font>
+<font color="#06989A">skipping: [192.168.251.17]</font>
+
+TASK [suse do zypper update] ********************************************************************************
+<font color="#06989A">skipping: [192.168.250.16]</font>
+<font color="#06989A">skipping: [192.168.250.17]</font>
+<font color="#06989A">skipping: [192.168.251.16]</font>
+<font color="#06989A">skipping: [192.168.251.17]</font>
+
+PLAY [all] **************************************************************************************************
+
+TASK [Copy hardening script] ********************************************************************************
+<font color="#C4A000">changed: [192.168.250.17]</font>
+<font color="#C4A000">changed: [192.168.250.16]</font>
+<font color="#C4A000">changed: [192.168.251.17]</font>
+<font color="#C4A000">changed: [192.168.251.16]</font>
+
+PLAY RECAP **************************************************************************************************
+<font color="#C4A000">192.168.250.16</font>             : <font color="#4E9A06">ok=8   </font> <font color="#C4A000">changed=1   </font> unreachable=0    failed=0    <font color="#06989A">skipped=2   </font> rescued=0    ignored=0   
+<font color="#C4A000">192.168.250.17</font>             : <font color="#4E9A06">ok=8   </font> <font color="#C4A000">changed=6   </font> unreachable=0    failed=0    <font color="#06989A">skipped=2   </font> rescued=0    ignored=0   
+<font color="#C4A000">192.168.251.16</font>             : <font color="#4E9A06">ok=8   </font> <font color="#C4A000">changed=6   </font> unreachable=0    failed=0    <font color="#06989A">skipped=2   </font> rescued=0    ignored=0   
+<font color="#C4A000">192.168.251.17</font>             : <font color="#4E9A06">ok=8   </font> <font color="#C4A000">changed=6   </font> unreachable=0    failed=0    <font color="#06989A">skipped=2   </font> rescued=0    ignored=0   
+
+[scadmin@oak-ktsc-auto 200-16838]$ 
+</pre>

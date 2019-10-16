@@ -10,11 +10,11 @@
    - name: "vm_hostname"
      prompt: "Enter VM hostname"
      private: no
-     default: "oak-ktsc-waf0?"
+     default: "tor-ktsc-waf0?"
    - name: "vcenter_hostname"
      prompt: "Enter vcenter hostname"
      private: no
-     default: "oak-ktsc-vc01.serinf.com"
+     default: "tor-ktsc-vc01.serinf.com"
    - name: "vm_template"
      prompt: "Enter VM Template to use"
      default: "Centos7Template1.2"
@@ -44,7 +44,7 @@
       login: "{{ vcenter_user }}"
       password: "{{ vcenter_pass }}"
       src: "{{ vm_hostname }}.iso"
-      datacenter: OAK-KTSC
+      datacenter: TOR-KTSC
       datastore: NetApp-SVM1-LUN1
       path: "ISO/svc_ansible/Centos7ci.iso"
       validate_certs: no
@@ -62,9 +62,9 @@
 #      force: yes
       guest_id: rhel7_64Guest
       template: "{{ vm_template }}"
-      datacenter: OAK-KTSC
+      datacenter: TOR-KTSC
       annotation: "This VM {{ vm_hostname }} used template: {{ vm_template }} and was deployed by {{ vcenter_user }} with ansible using https://keystoneplatform.visualstudio.com/Keystone%20Platform%20Team/_git/200-16838#path=%2Fcreate_vm.yml&version=GBmaster. Credentials are in LastPass/KPOT/Centos 7 image."
-      esxi_hostname: 'oakesxi03.serinf.com'
+      esxi_hostname: 'toresxi03.serinf.com'
       folder: "/KTSC/System Management"
       hardware:
         memory_gb: '2'

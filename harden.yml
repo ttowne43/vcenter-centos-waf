@@ -1,0 +1,12 @@
+---
+- hosts: all
+  become: yes
+  gather_facts: no
+  tasks:
+    - name: Copy hardening script
+      copy:
+        src: files/centos7.hardening.1.9.sh
+        dest: /root
+        owner: root
+        group: root
+        mode: 0750
