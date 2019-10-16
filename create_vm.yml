@@ -44,7 +44,7 @@
       login: "{{ vcenter_user }}"
       password: "{{ vcenter_pass }}"
       src: "{{ vm_hostname }}.iso"
-      datacenter: OAC-KTSC
+      datacenter: OAK-KTSC
       datastore: NetApp-SVM1-LUN1
       path: "ISO/svc_ansible/Centos7ci.iso"
       validate_certs: no
@@ -63,18 +63,18 @@
       guest_id: rhel7_64Guest
       template: "{{ vm_template }}"
       datacenter: OAK-KTSC
-      annotation: "This VM {{ vm_hostname }} used template: {{ vm_template }} and was deployed by {{ vcenter_user }} with ansible using https://keystoneplatform.visualstudio.com/Keystone%20Platform%20Team/_git/200-16658#path=%2Fcreate_vm.yml&version=GBmaster. Credentials are in LastPass/KPOT/Centos 7 image."
+      annotation: "This VM {{ vm_hostname }} used template: {{ vm_template }} and was deployed by {{ vcenter_user }} with ansible using https://keystoneplatform.visualstudio.com/Keystone%20Platform%20Team/_git/200-16838#path=%2Fcreate_vm.yml&version=GBmaster. Credentials are in LastPass/KPOT/Centos 7 image."
       esxi_hostname: 'oakesxi03.serinf.com'
       folder: "/KTSC/System Management"
       hardware:
-        memory_gb: '16'
-        num_cpus: '4'
+        memory_gb: '2'
+        num_cpus: '1'
         scsi: lsilogic
       cdrom:
         type: iso
         iso_path: "[NetApp-SVM1-LUN1] ISO/svc_ansible/Centos7ci.iso"
       networks:
-      - name: 'Server_MGMT'
+      - name: 'MID_DMZ'
       wait_for_ip_address: no
     delegate_to: localhost
     register: deploy
@@ -88,7 +88,7 @@
       name: "{{ vm_hostname }}"
       state: present
       disk:
-      - size_gb: "100"
+      - size_gb: "70"
     delegate_to: localhost
 
   - name: power on VM
@@ -107,10 +107,10 @@
       timeout: 5
     delegate_to: localhost
   - name: Eject the cdrom
-    command: ssh -i ~/.ssh/scadmin.pem {{ vm_ip }} -l scadmin sudo eject
+    command: ssh {{ vm_ip }} -l scadmin sudo eject
 
   - name: Turn cloud-init off
-    command: ssh -i ~/.ssh/scadmin.pem {{ vm_ip }} -l scadmin sudo touch /etc/cloud/cloud-init.disabled
+    command: ssh {{ vm_ip }} -l scadmin sudo touch /etc/cloud/cloud-init.disabled
 
   - name: Unattach the ISO mount from the VM
     vmware_guest:
