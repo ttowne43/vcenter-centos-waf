@@ -1,0 +1,4 @@
+---
+  - import_playbook: waf.yml  
+  - import_playbook: patch.yml
+  - import_playbook: harden.yml
