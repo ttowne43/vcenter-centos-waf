@@ -1,0 +1,30 @@
+---
+- hosts: waf
+  become: yes
+  gather_facts: no
+  tasks:
+    - name: set timezone to America/Toronto
+      timezone:
+        name: America/Toronto
+    - name: Copy rpm files
+      copy:
+        src: "{{ item }}"
+        dest: /root
+        owner: root
+        group: root
+        mode: 0540
+      with_fileglob:
+          ~/artifacts/*rpm
+    - name: Install Common apps
+      yum: 
+        name: ['epel-release', 'screen', 'git', 'vim', 'bind-utils', 'gzip', 'gawk', 'findutils', 'grep', 'wget', 'unzip', 'openssl', 'nano']
+        state: present
+    - name: Install waf apps
+      yum:
+        name: ['nginx', '/root/nginx-modsecurity3-centos7-3.0.3-2.x86_64.rpm']
+        state: present
+    - name: Install Nimsoft robot
+      yum:
+        name: /root/nimsoft-robot.x86_64.rpm
+        state: present
+
