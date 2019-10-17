@@ -28,3 +28,25 @@
         name: /root/nimsoft-robot.x86_64.rpm
         state: present
 
+    - name: Firewall rules - port 80
+      firewalld:
+        port: 80/tcp
+        permanent: yes
+        state: enabled
+        immediate: yes
+
+    - name: Firewall rules - port 443
+      firewalld:
+        port: 443/tcp
+        permanent: yes
+        state: enabled
+        immediate: yes
+
+    - name: Firewall rules - port 8443
+      firewalld:
+        port: 8443/tcp
+        permanent: yes
+        state: enabled
+        immediate: yes
+
+
