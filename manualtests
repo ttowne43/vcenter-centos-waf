@@ -1,0 +1,4 @@
+curl -k -H "Content-Type: application/json" --data @version http://192.168.250.17/zabbix/api_jsonrpc.php
+curl -k -H "Content-Type: application/json" --data @version http://192.168.250.17/zabbix/api_jsonrpc.php?testparam=test
+curl "http://192.168.250.17?q='1 OR 1=1'"
+curl 'http://192.168.250.17?q="><script>alert(1)</script>'
