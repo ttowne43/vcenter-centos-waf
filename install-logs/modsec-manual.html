@@ -1,0 +1,545 @@
+<pre>[root@oak-ktsc-waf04 nginx]# vim nginx.conf
+[root@oak-ktsc-waf04 nginx]# systemctl restart nginx
+[root@oak-ktsc-waf04 nginx]# packet_write_wait: Connection to 10.220.12.110 port 22: Broken pipe
+<font color="#4E9A06"><b>ttow@swifty</b></font>:<font color="#3465A4"><b>~</b></font>$ ssh scadmin@10.220.12.110 -i ~/.ssh/scadmin.pem
+Last login: Thu Oct 17 16:28:16 2019 from 192.168.249.199
+
+
+WARNING:
+
+This computer system is restricted to authorized users.
+
+Individuals using this system without authority, or in excess
+of their authority, are in violation of the acceptable
+use policy and may be prosecuted under several sections of the
+Canadian Criminal Code.
+
+Any use of this system is subject to periodic monitoring as may
+be required to assure the security of the system.
+
+
+[scadmin@tor-ktsc-auto ~]$ ssh 10.210.12.110
+Last login: Thu Oct 17 16:28:25 2019 from 10.220.12.110
+
+
+WARNING:
+
+This computer system is restricted to authorized users.
+
+Individuals using this system without authority, or in excess
+of their authority, are in violation of the acceptable
+use policy and may be prosecuted under several sections of the
+Canadian Criminal Code.
+
+Any use of this system is subject to periodic monitoring as may
+be required to assure the security of the system.
+
+
+[scadmin@oak-ktsc-auto ~]$ ssh 192.168.250.17
+Last login: Thu Oct 17 18:21:59 2019 from 10.210.12.110
+[scadmin@oak-ktsc-waf04 ~]$ sudo su -
+Last login: Thu Oct 17 18:22:03 EDT 2019 on pts/0
+[root@oak-ktsc-waf04 ~]# history 
+    1  su -
+    2  yum update
+    3  init 6
+    4  vim /etc/sudoers
+    5  vi /etc/sudoers
+    6  yum install open-vm-tools
+    7  systemctl enable vmtoolsd
+    8  systemctl status vmtoolsd
+    9  systemctl start vmtoolsd
+   10  systemctl status vmtoolsd
+   11  yum install cloud-init
+   12  yum update -y
+   13  systemctl status cloud-init 
+   14  systemctl enable cloud-init 
+   15  ls
+   16  mkdir tmp
+   17  mount /dev/sr0 tmp
+   18  cat tmp/*
+   19  ls /home/
+   20  init 6
+   21  mount
+   22  ls
+   23  rmdir tmp
+   24  ls
+   25  init 0
+   26  history 
+   27  lsblk
+   28  rm /var/log/cloud-init.log 
+   29  rm -rf /var/lib/cloud/*
+   30  ls /home/
+   31  userdel foobar
+   32  userdel centos
+   33  ls /home/
+   34  rm -rf /home/centos/
+   35  rm -rf /home/foobar/
+   36  init 0
+   37  ip a s
+   38  init 6
+   39  rm -rf /var/lib/cloud/*
+   40  rm /var/log/cloud-init.log 
+   41  init 6
+   42  vi /etc/hostname 
+   43  rm -rf /var/lib/cloud/*
+   44  rm /var/log/cloud-init.log 
+   45  init 6
+   46  lsblk
+   47  rm -rf /var/lib/cloud/*
+   48  rm -f /var/log/cloud-init.log 
+   49  rm -rf /var/lib/cloud/*
+   50  rm -f /var/log/cloud-init.log 
+   51  vi /etc/hostname 
+   52  rm -rf /var/lib/cloud/*
+   53  rm -f /var/log/cloud-init.log 
+   54  exit
+   55  firewall-cmd 
+   56  iptables -L
+   57  ls /home/
+   58  userdel ttow
+   59  userdel foobar
+   60  userdel centos
+   61  cd /home/
+   62  ls
+   63  rm -rf centos/ foobar/ ttow/
+   64  ls
+   65  rm -rf /var/lib/cloud/*
+   66  rm -f /var/log/cloud-init.log 
+   67  ls /etc/cloud/
+   68  ls /etc/cloud/ -l
+   69  rm -f /etc/cloud/cloud-init.disabled 
+   70  passwd
+   71  yum update
+   72  yum provides /usr/bin/applydeltarpm
+   73  yum install deltarpm
+   74  history 
+   75  ls
+   76  cat /etc/passwd
+   77  cat /etc/group
+   78  ls
+   79  init 0
+   80  history 
+   81  rm -rf /var/lib/cloud/*
+   82  rm -f /var/log/cloud-init.log
+   83  ls
+   84  init 0
+   85  ls
+   86  cd /etc/nginx/
+   87  ls
+   88  cp nginx.conf ~/
+   89  vim nginx.conf
+   90  systemctl status nginx
+   91  systemctl restart nginx
+   92  journalctl -xe
+   93  ls /opt/modsecurity/
+   94  ls
+   95  cp /root/nginx.conf .
+   96  systemctl restart nginx
+   97  systemctl status nginx
+   98  vim nginx.conf
+   99  systemctl restart nginx
+  100  journalctl -xe
+  101  ls /opt/modsecurity/ngx_http_modsecurity_module.so
+  102  ls /opt/modsecurity/ngx_http_modsecurity_module.so -l
+  103  vim nginx.conf
+  104  systemctl restart nginx
+  105  journalctl -xe
+  106  systemctl status nginx.service
+  107  systemctl status nginx.service -l
+  108  vim nginx.conf
+  109  systemctl restart nginx
+  110  history 
+[root@oak-ktsc-waf04 ~]# cd /etc/nginx/
+[root@oak-ktsc-waf04 nginx]# ls
+<font color="#005FFF">conf.d</font>                fastcgi_params          mime.types          scgi_params           win-utf
+<font color="#005FFF">default.d</font>             fastcgi_params.default  mime.types.default  scgi_params.default
+fastcgi.conf          koi-utf                 nginx.conf          uwsgi_params
+fastcgi.conf.default  koi-win                 nginx.conf.default  uwsgi_params.default
+[root@oak-ktsc-waf04 nginx]# find ngx_http_modsecurity_module.so *
+find: ‘ngx_http_modsecurity_module.so’: No such file or directory
+conf.d
+default.d
+fastcgi.conf
+fastcgi.conf.default
+fastcgi_params
+fastcgi_params.default
+koi-utf
+koi-win
+mime.types
+mime.types.default
+nginx.conf
+nginx.conf.default
+scgi_params
+scgi_params.default
+uwsgi_params
+uwsgi_params.default
+win-utf
+[root@oak-ktsc-waf04 nginx]# grep ngx_http_modsecurity_module.so *
+grep: conf.d: Is a directory
+grep: default.d: Is a directory
+[root@oak-ktsc-waf04 nginx]# cd conf.d/
+[root@oak-ktsc-waf04 conf.d]# grep ngx_http_modsecurity_module.so *
+grep: *: No such file or directory
+[root@oak-ktsc-waf04 conf.d]# ls
+[root@oak-ktsc-waf04 conf.d]# cd ..
+[root@oak-ktsc-waf04 nginx]# ls
+<font color="#005FFF">conf.d</font>                fastcgi_params          mime.types          scgi_params           win-utf
+<font color="#005FFF">default.d</font>             fastcgi_params.default  mime.types.default  scgi_params.default
+fastcgi.conf          koi-utf                 nginx.conf          uwsgi_params
+fastcgi.conf.default  koi-win                 nginx.conf.default  uwsgi_params.default
+[root@oak-ktsc-waf04 nginx]# grep modsecurity *
+grep: conf.d: Is a directory
+grep: default.d: Is a directory
+[root@oak-ktsc-waf04 nginx]# grep modsecurity /var/log/nginx/
+access.log  error.log   
+[root@oak-ktsc-waf04 nginx]# grep modsecurity /var/log/nginx/*
+<font color="#75507B">/var/log/nginx/error.log</font><font color="#06989A">:</font>2019/10/17 18:39:14 [emerg] 27410#0: dlopen() &quot;/usr/share/nginx/modules/ngx_http_<font color="#CC0000"><b>modsecurity</b></font>_module.so&quot; failed (/usr/share/nginx/modules/ngx_http_<font color="#CC0000"><b>modsecurity</b></font>_module.so: cannot open shared object file: No such file or directory) in /etc/nginx/nginx.conf:13
+<font color="#75507B">/var/log/nginx/error.log</font><font color="#06989A">:</font>2019/10/17 18:40:58 [emerg] 27427#0: module &quot;ngx_http_<font color="#CC0000"><b>modsecurity</b></font>_module&quot; is already loaded in /etc/nginx/nginx.conf:13
+[root@oak-ktsc-waf04 nginx]# ls
+<font color="#005FFF">conf.d</font>                fastcgi_params          mime.types          scgi_params           win-utf
+<font color="#005FFF">default.d</font>             fastcgi_params.default  mime.types.default  scgi_params.default
+fastcgi.conf          koi-utf                 nginx.conf          uwsgi_params
+fastcgi.conf.default  koi-win                 nginx.conf.default  uwsgi_params.default
+[root@oak-ktsc-waf04 nginx]# mkdir /etc/nginx/modsec
+[root@oak-ktsc-waf04 nginx]# wget -P /etc/nginx/modsec/ https://raw.githubusercontent.com/SpiderLabs/ModSecurity/v3/master/modsecurity.conf-recommended
+--2019-10-17 22:54:17--  https://raw.githubusercontent.com/SpiderLabs/ModSecurity/v3/master/modsecurity.conf-recommended
+Resolving raw.githubusercontent.com (raw.githubusercontent.com)... 199.232.36.133
+Connecting to raw.githubusercontent.com (raw.githubusercontent.com)|199.232.36.133|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 10210 (10.0K) [text/plain]
+Saving to: ‘/etc/nginx/modsec/modsecurity.conf-recommended’
+
+100%[========================================================&gt;] 10,210      --.-K/s   in 0s      
+
+2019-10-17 22:54:18 (35.0 MB/s) - ‘/etc/nginx/modsec/modsecurity.conf-recommended’ saved [10210/10210]
+
+[root@oak-ktsc-waf04 nginx]# mv /etc/nginx/modsec/modsecurity.conf-recommended /etc/nginx/modsec/modsecurity.conf
+[root@oak-ktsc-waf04 nginx]# sed -i &apos;s/SecRuleEngine DetectionOnly/SecRuleEngine On/&apos; /etc/nginx/modsec/modsecurity.conf
+[root@oak-ktsc-waf04 nginx]# vim /etc/nginx/modsec/main.conf
+[root@oak-ktsc-waf04 nginx]# 
+[root@oak-ktsc-waf04 nginx]# 
+[root@oak-ktsc-waf04 nginx]# vim nginx.conf
+[root@oak-ktsc-waf04 nginx]# curl localhost?testparam=test
+&lt;!DOCTYPE html PUBLIC &quot;-//W3C//DTD XHTML 1.1//EN&quot; &quot;http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd&quot;&gt;
+
+&lt;html xmlns=&quot;http://www.w3.org/1999/xhtml&quot; xml:lang=&quot;en&quot;&gt;
+    &lt;head&gt;
+        &lt;title&gt;Test Page for the Nginx HTTP Server on Fedora&lt;/title&gt;
+        &lt;meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=UTF-8&quot; /&gt;
+        &lt;style type=&quot;text/css&quot;&gt;
+            /*&lt;![CDATA[*/
+            body {
+                background-color: #fff;
+                color: #000;
+                font-size: 0.9em;
+                font-family: sans-serif,helvetica;
+                margin: 0;
+                padding: 0;
+            }
+            :link {
+                color: #c00;
+            }
+            :visited {
+                color: #c00;
+            }
+            a:hover {
+                color: #f50;
+            }
+            h1 {
+                text-align: center;
+                margin: 0;
+                padding: 0.6em 2em 0.4em;
+                background-color: #294172;
+                color: #fff;
+                font-weight: normal;
+                font-size: 1.75em;
+                border-bottom: 2px solid #000;
+            }
+            h1 strong {
+                font-weight: bold;
+                font-size: 1.5em;
+            }
+            h2 {
+                text-align: center;
+                background-color: #3C6EB4;
+                font-size: 1.1em;
+                font-weight: bold;
+                color: #fff;
+                margin: 0;
+                padding: 0.5em;
+                border-bottom: 2px solid #294172;
+            }
+            hr {
+                display: none;
+            }
+            .content {
+                padding: 1em 5em;
+            }
+            .alert {
+                border: 2px solid #000;
+            }
+
+            img {
+                border: 2px solid #fff;
+                padding: 2px;
+                margin: 2px;
+            }
+            a:hover img {
+                border: 2px solid #294172;
+            }
+            .logos {
+                margin: 1em;
+                text-align: center;
+            }
+            /*]]&gt;*/
+        &lt;/style&gt;
+    &lt;/head&gt;
+
+    &lt;body&gt;
+        &lt;h1&gt;Welcome to &lt;strong&gt;nginx&lt;/strong&gt; on Fedora!&lt;/h1&gt;
+
+        &lt;div class=&quot;content&quot;&gt;
+            &lt;p&gt;This page is used to test the proper operation of the
+            &lt;strong&gt;nginx&lt;/strong&gt; HTTP server after it has been
+            installed. If you can read this page, it means that the
+            web server installed at this site is working
+            properly.&lt;/p&gt;
+
+            &lt;div class=&quot;alert&quot;&gt;
+                &lt;h2&gt;Website Administrator&lt;/h2&gt;
+                &lt;div class=&quot;content&quot;&gt;
+                    &lt;p&gt;This is the default &lt;tt&gt;index.html&lt;/tt&gt; page that
+                    is distributed with &lt;strong&gt;nginx&lt;/strong&gt; on
+                    Fedora.  It is located in
+                    &lt;tt&gt;/usr/share/nginx/html&lt;/tt&gt;.&lt;/p&gt;
+
+                    &lt;p&gt;You should now put your content in a location of
+                    your choice and edit the &lt;tt&gt;root&lt;/tt&gt; configuration
+                    directive in the &lt;strong&gt;nginx&lt;/strong&gt;
+                    configuration file
+                    &lt;tt&gt;/etc/nginx/nginx.conf&lt;/tt&gt;.&lt;/p&gt;
+
+                &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;div class=&quot;logos&quot;&gt;
+                &lt;a href=&quot;http://nginx.net/&quot;&gt;&lt;img
+                    src=&quot;nginx-logo.png&quot; 
+                    alt=&quot;[ Powered by nginx ]&quot;
+                    width=&quot;121&quot; height=&quot;32&quot; /&gt;&lt;/a&gt;
+
+                &lt;a href=&quot;http://fedoraproject.org/&quot;&gt;&lt;img 
+                    src=&quot;poweredby.png&quot; 
+                    alt=&quot;[ Powered by Fedora ]&quot; 
+                    width=&quot;88&quot; height=&quot;31&quot; /&gt;&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/body&gt;
+&lt;/html&gt;
+[root@oak-ktsc-waf04 nginx]# systemctl restart nginx
+Job for nginx.service failed because the control process exited with error code. See &quot;systemctl status nginx.service&quot; and &quot;journalctl -xe&quot; for details.
+[root@oak-ktsc-waf04 nginx]# systemctl status nginx.service
+<font color="#CC0000"><b>●</b></font> nginx.service - The nginx HTTP and reverse proxy server
+   Loaded: loaded (/usr/lib/systemd/system/nginx.service; disabled; vendor preset: disabled)
+   Active: <font color="#CC0000"><b>failed</b></font> (Result: exit-code) since Thu 2019-10-17 23:00:35 EDT; 10s ago
+  Process: 27447 ExecStart=/usr/sbin/nginx (code=exited, status=0/SUCCESS)
+  Process: 27601 ExecStartPre=/usr/sbin/nginx -t <font color="#CC0000"><b>(code=exited, status=1/FAILURE)</b></font>
+  Process: 27600 ExecStartPre=/usr/bin/rm -f /run/nginx.pid (code=exited, status=0/SUCCESS)
+ Main PID: 27449 (code=exited, status=0/SUCCESS)
+
+Oct 17 23:00:35 oak-ktsc-waf04 systemd[1]: Stopped The nginx HTTP and reverse proxy server.
+Oct 17 23:00:35 oak-ktsc-waf04 systemd[1]: Starting The nginx HTTP and reverse proxy server...
+Oct 17 23:00:35 oak-ktsc-waf04 nginx[27601]: nginx: [emerg] &quot;modsecurity_rules_file&quot; directive ...
+Oct 17 23:00:35 oak-ktsc-waf04 nginx[27601]: nginx: configuration file /etc/nginx/nginx.conf...led
+Oct 17 23:00:35 oak-ktsc-waf04 systemd[1]: <b>nginx.service: control process exited, code=exite...s=1</b>
+Oct 17 23:00:35 oak-ktsc-waf04 systemd[1]: <font color="#CC0000"><b>Failed to start The nginx HTTP and reverse proxy ...er.</b></font>
+Oct 17 23:00:35 oak-ktsc-waf04 systemd[1]: <b>Unit nginx.service entered failed state.</b>
+Oct 17 23:00:35 oak-ktsc-waf04 systemd[1]: <b>nginx.service failed.</b>
+Hint: Some lines were ellipsized, use -l to show in full.
+[root@oak-ktsc-waf04 nginx]# systemctl status nginx.service -l
+<font color="#CC0000"><b>●</b></font> nginx.service - The nginx HTTP and reverse proxy server
+   Loaded: loaded (/usr/lib/systemd/system/nginx.service; disabled; vendor preset: disabled)
+   Active: <font color="#CC0000"><b>failed</b></font> (Result: exit-code) since Thu 2019-10-17 23:00:35 EDT; 28s ago
+  Process: 27447 ExecStart=/usr/sbin/nginx (code=exited, status=0/SUCCESS)
+  Process: 27601 ExecStartPre=/usr/sbin/nginx -t <font color="#CC0000"><b>(code=exited, status=1/FAILURE)</b></font>
+  Process: 27600 ExecStartPre=/usr/bin/rm -f /run/nginx.pid (code=exited, status=0/SUCCESS)
+ Main PID: 27449 (code=exited, status=0/SUCCESS)
+
+Oct 17 23:00:35 oak-ktsc-waf04 systemd[1]: Stopped The nginx HTTP and reverse proxy server.
+Oct 17 23:00:35 oak-ktsc-waf04 systemd[1]: Starting The nginx HTTP and reverse proxy server...
+Oct 17 23:00:35 oak-ktsc-waf04 nginx[27601]: nginx: [emerg] &quot;modsecurity_rules_file&quot; directive Rules error. File: /etc/nginx/modsec/modsecurity.conf. Line: 236. Column: 17. Failed to locate the unicode map file from: unicode.mapping Looking at: &apos;unicode.mapping&apos;, &apos;unicode.mapping&apos;, &apos;/etc/nginx/modsec/unicode.mapping&apos;, &apos;/etc/nginx/modsec/unicode.mapping&apos;.  in /etc/nginx/nginx.conf:40
+Oct 17 23:00:35 oak-ktsc-waf04 nginx[27601]: nginx: configuration file /etc/nginx/nginx.conf test failed
+Oct 17 23:00:35 oak-ktsc-waf04 systemd[1]: <b>nginx.service: control process exited, code=exited status=1</b>
+Oct 17 23:00:35 oak-ktsc-waf04 systemd[1]: <font color="#CC0000"><b>Failed to start The nginx HTTP and reverse proxy server.</b></font>
+Oct 17 23:00:35 oak-ktsc-waf04 systemd[1]: <b>Unit nginx.service entered failed state.</b>
+Oct 17 23:00:35 oak-ktsc-waf04 systemd[1]: <b>nginx.service failed.</b>
+[root@oak-ktsc-waf04 nginx]# ls
+<font color="#005FFF">conf.d</font>                fastcgi_params.default  <font color="#005FFF">modsec</font>               uwsgi_params
+<font color="#005FFF">default.d</font>             koi-utf                 nginx.conf           uwsgi_params.default
+fastcgi.conf          koi-win                 nginx.conf.default   win-utf
+fastcgi.conf.default  mime.types              scgi_params
+fastcgi_params        mime.types.default      scgi_params.default
+[root@oak-ktsc-waf04 nginx]# cd 
+[root@oak-ktsc-waf04 ~]# ls
+anaconda-ks.cfg           <font color="#00AF00">nginx-modsecurity3-centos7-3.0.3-1.x86_64.rpm</font>
+<font color="#00AF00">centos7.hardening.1.9.sh</font>  <font color="#00AF00">nginx-modsecurity3-centos7-3.0.3-2.x86_64.rpm</font>
+nginx.conf                <font color="#00AF00">nimsoft-robot.x86_64.rpm</font>
+[root@oak-ktsc-waf04 ~]# wget https://github.com/SpiderLabs/ModSecurity/releases/download/v3.0.3/modsecurity-v3.0.3.tar.gz
+--2019-10-17 23:03:46--  https://github.com/SpiderLabs/ModSecurity/releases/download/v3.0.3/modsecurity-v3.0.3.tar.gz
+Resolving github.com (github.com)... 140.82.114.3
+Connecting to github.com (github.com)|140.82.114.3|:443... connected.
+HTTP request sent, awaiting response... 302 Found
+Location: https://github-production-release-asset-2e65be.s3.amazonaws.com/1320594/1e66a600-de25-11e8-8adc-0a52b7d3a327?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAIWNJYAX4CSVEH53A%2F20191018%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20191018T030438Z&amp;X-Amz-Expires=300&amp;X-Amz-Signature=bf1baea45341cb5fbfc1316f69823aa73e91e66ec6824fe7ef2e9cefe9d916d2&amp;X-Amz-SignedHeaders=host&amp;actor_id=0&amp;response-content-disposition=attachment%3B%20filename%3Dmodsecurity-v3.0.3.tar.gz&amp;response-content-type=application%2Foctet-stream [following]
+--2019-10-17 23:03:46--  https://github-production-release-asset-2e65be.s3.amazonaws.com/1320594/1e66a600-de25-11e8-8adc-0a52b7d3a327?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAIWNJYAX4CSVEH53A%2F20191018%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20191018T030438Z&amp;X-Amz-Expires=300&amp;X-Amz-Signature=bf1baea45341cb5fbfc1316f69823aa73e91e66ec6824fe7ef2e9cefe9d916d2&amp;X-Amz-SignedHeaders=host&amp;actor_id=0&amp;response-content-disposition=attachment%3B%20filename%3Dmodsecurity-v3.0.3.tar.gz&amp;response-content-type=application%2Foctet-stream
+Resolving github-production-release-asset-2e65be.s3.amazonaws.com (github-production-release-asset-2e65be.s3.amazonaws.com)... 52.216.64.224
+Connecting to github-production-release-asset-2e65be.s3.amazonaws.com (github-production-release-asset-2e65be.s3.amazonaws.com)|52.216.64.224|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 3246882 (3.1M) [application/octet-stream]
+Saving to: ‘modsecurity-v3.0.3.tar.gz’
+
+100%[========================================================&gt;] 3,246,882    140KB/s   in 20s    
+
+2019-10-17 23:04:07 (156 KB/s) - ‘modsecurity-v3.0.3.tar.gz’ saved [3246882/3246882]
+
+[root@oak-ktsc-waf04 ~]# ls
+anaconda-ks.cfg            <font color="#00AF00">nginx-modsecurity3-centos7-3.0.3-1.x86_64.rpm</font>
+<font color="#00AF00">centos7.hardening.1.9.sh</font>   <font color="#00AF00">nginx-modsecurity3-centos7-3.0.3-2.x86_64.rpm</font>
+<font color="#EF2929">modsecurity-v3.0.3.tar.gz</font>  <font color="#00AF00">nimsoft-robot.x86_64.rpm</font>
+nginx.conf
+[root@oak-ktsc-waf04 ~]# tar -xzf modsecurity-v3.0.3.tar.gz 
+[root@oak-ktsc-waf04 ~]# cd modsecurity-v3.0.3
+[root@oak-ktsc-waf04 modsecurity-v3.0.3]# find | grep unicode.mapping
+./test/test-cases/data/<font color="#CC0000"><b>unicode.mapping</b></font>-reduced
+./<font color="#CC0000"><b>unicode.mapping</b></font>
+[root@oak-ktsc-waf04 modsecurity-v3.0.3]# cp unicode.mapping /etc/nginx/modsec/
+[root@oak-ktsc-waf04 modsecurity-v3.0.3]# systemctl restart nginx
+[root@oak-ktsc-waf04 modsecurity-v3.0.3]# 
+[root@oak-ktsc-waf04 modsecurity-v3.0.3]# 
+[root@oak-ktsc-waf04 modsecurity-v3.0.3]# curl localhost
+&lt;!DOCTYPE html PUBLIC &quot;-//W3C//DTD XHTML 1.1//EN&quot; &quot;http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd&quot;&gt;
+
+&lt;html xmlns=&quot;http://www.w3.org/1999/xhtml&quot; xml:lang=&quot;en&quot;&gt;
+    &lt;head&gt;
+        &lt;title&gt;Test Page for the Nginx HTTP Server on Fedora&lt;/title&gt;
+        &lt;meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=UTF-8&quot; /&gt;
+        &lt;style type=&quot;text/css&quot;&gt;
+            /*&lt;![CDATA[*/
+            body {
+                background-color: #fff;
+                color: #000;
+                font-size: 0.9em;
+                font-family: sans-serif,helvetica;
+                margin: 0;
+                padding: 0;
+            }
+            :link {
+                color: #c00;
+            }
+            :visited {
+                color: #c00;
+            }
+            a:hover {
+                color: #f50;
+            }
+            h1 {
+                text-align: center;
+                margin: 0;
+                padding: 0.6em 2em 0.4em;
+                background-color: #294172;
+                color: #fff;
+                font-weight: normal;
+                font-size: 1.75em;
+                border-bottom: 2px solid #000;
+            }
+            h1 strong {
+                font-weight: bold;
+                font-size: 1.5em;
+            }
+            h2 {
+                text-align: center;
+                background-color: #3C6EB4;
+                font-size: 1.1em;
+                font-weight: bold;
+                color: #fff;
+                margin: 0;
+                padding: 0.5em;
+                border-bottom: 2px solid #294172;
+            }
+            hr {
+                display: none;
+            }
+            .content {
+                padding: 1em 5em;
+            }
+            .alert {
+                border: 2px solid #000;
+            }
+
+            img {
+                border: 2px solid #fff;
+                padding: 2px;
+                margin: 2px;
+            }
+            a:hover img {
+                border: 2px solid #294172;
+            }
+            .logos {
+                margin: 1em;
+                text-align: center;
+            }
+            /*]]&gt;*/
+        &lt;/style&gt;
+    &lt;/head&gt;
+
+    &lt;body&gt;
+        &lt;h1&gt;Welcome to &lt;strong&gt;nginx&lt;/strong&gt; on Fedora!&lt;/h1&gt;
+
+        &lt;div class=&quot;content&quot;&gt;
+            &lt;p&gt;This page is used to test the proper operation of the
+            &lt;strong&gt;nginx&lt;/strong&gt; HTTP server after it has been
+            installed. If you can read this page, it means that the
+            web server installed at this site is working
+            properly.&lt;/p&gt;
+
+            &lt;div class=&quot;alert&quot;&gt;
+                &lt;h2&gt;Website Administrator&lt;/h2&gt;
+                &lt;div class=&quot;content&quot;&gt;
+                    &lt;p&gt;This is the default &lt;tt&gt;index.html&lt;/tt&gt; page that
+                    is distributed with &lt;strong&gt;nginx&lt;/strong&gt; on
+                    Fedora.  It is located in
+                    &lt;tt&gt;/usr/share/nginx/html&lt;/tt&gt;.&lt;/p&gt;
+
+                    &lt;p&gt;You should now put your content in a location of
+                    your choice and edit the &lt;tt&gt;root&lt;/tt&gt; configuration
+                    directive in the &lt;strong&gt;nginx&lt;/strong&gt;
+                    configuration file
+                    &lt;tt&gt;/etc/nginx/nginx.conf&lt;/tt&gt;.&lt;/p&gt;
+
+                &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;div class=&quot;logos&quot;&gt;
+                &lt;a href=&quot;http://nginx.net/&quot;&gt;&lt;img
+                    src=&quot;nginx-logo.png&quot; 
+                    alt=&quot;[ Powered by nginx ]&quot;
+                    width=&quot;121&quot; height=&quot;32&quot; /&gt;&lt;/a&gt;
+
+                &lt;a href=&quot;http://fedoraproject.org/&quot;&gt;&lt;img 
+                    src=&quot;poweredby.png&quot; 
+                    alt=&quot;[ Powered by Fedora ]&quot; 
+                    width=&quot;88&quot; height=&quot;31&quot; /&gt;&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/body&gt;
+&lt;/html&gt;
+[root@oak-ktsc-waf04 modsecurity-v3.0.3]# curl localhost?testparam=test
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;403 Forbidden&lt;/title&gt;&lt;/head&gt;
+&lt;body bgcolor=&quot;white&quot;&gt;
+&lt;center&gt;&lt;h1&gt;403 Forbidden&lt;/h1&gt;&lt;/center&gt;
+&lt;hr&gt;&lt;center&gt;nginx/1.12.2&lt;/center&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+[root@oak-ktsc-waf04 modsecurity-v3.0.3]# 
+</pre>
