@@ -73,7 +73,20 @@
         name: nginx
         state: restarted
 
-    - name: Check that you can connect (GET) to a page and it returns a status 200
+    - name: Check that you can connect /zabbix/
       uri:
         url: http://{{ inventory_hostname }}/zabbix/
       delegate_to: localhost
+    - name: Check that you can connect /zabbix/api_jsonrpc.php api
+      uri:
+        url: http://{{ inventory_hostname }}/zabbix/api_jsonrpc.php
+        method: POST
+        body: "{{ lookup('file','files/version.json') }}"
+        body_format: json
+        return_content: yes
+      register: json_response
+      delegate_to: localhost
+    - name: debug registered vars
+      debug:
+        var: json_response.json.result
+
