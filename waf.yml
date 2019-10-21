@@ -90,9 +90,24 @@
       debug:
         var: json_response.json.result
 
-    - name: Check waf
+    - name: Check that waf is blocking a simple test
+      uri:
+        url: http://{{ inventory_hostname }}/zabbix/?testparam=test
+        status_code: 403
+      delegate_to: localhost
+
+    - name: Check that waf is blocking SQL injection
       uri:
         url: http://{{ inventory_hostname }}/zabbix/?q=1%20OR%201=1
         status_code: 403
       delegate_to: localhost
-
+    - name: Check that waf is blocking XSS attack
+      uri:
+        url: http://{{ inventory_hostname }}/zabbix/?q="><script>alert(1)</script>
+        status_code: 403
+      delegate_to: localhost
+    - name: Check that waf is blocking ?exec=/bin/bash
+      uri:
+        url: http://{{ inventory_hostname }}/zabbix/?exec=/bin/bash
+        status_code: 403
+      delegate_to: localhost
