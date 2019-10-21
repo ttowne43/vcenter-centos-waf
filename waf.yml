@@ -53,7 +53,14 @@
       systemd:
         name: nginx
         state: reloaded
+    - name: Copy modsec config files
+      copy:
+        src: files/modsec
+        dest: /etc/nginx/
+        owner: root
+        group: root
+        mode: 0644
 
     - name: Check that you can connect (GET) to a page and it returns a status 200
       uri:
-        url: http://{{ inventory_hostname }}
+        url: http://{{ inventory_hostname }}/zabbix/
