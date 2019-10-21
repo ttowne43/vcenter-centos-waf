@@ -90,3 +90,9 @@
       debug:
         var: json_response.json.result
 
+    - name: Check waf
+      uri:
+        url: http://{{ inventory_hostname }}/zabbix/?q=1%20OR%201=1
+        status_code: 403
+      delegate_to: localhost
+
