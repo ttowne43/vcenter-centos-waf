@@ -49,10 +49,6 @@
         state: enabled
         immediate: yes
 
-    - name: reload service nginx
-      systemd:
-        name: nginx
-        state: reloaded
     - name: Copy modsec config files
       copy:
         src: files/modsec
@@ -60,6 +56,7 @@
         owner: root
         group: root
         mode: 0644
+      register: files
     - name: Copy nginx config file
       copy:
         src: files/nginx.conf
@@ -67,12 +64,18 @@
         owner: root
         group: root
         mode: 0644
-
-    - name: Restart service nginx
-      systemd:
-        name: nginx
-        state: restarted
-
+      register: files
+    - name: Change selinux context value httpd_config_t
+      sefcontext:
+        target: '/etc/nginx/modsec(/.*)?'
+        setype: httpd_config_t
+        state: present
+    - name: Reload Apache configs if files are changed
+      service: name=nginx state=restarted enabled=yes
+      when: item
+      with_items:
+#      - template.changed
+      - files.changed
     - name: Check that you can connect /zabbix/
       uri:
         url: http://{{ inventory_hostname }}/zabbix/
