@@ -21,7 +21,7 @@
         state: present
     - name: Install waf apps
       yum:
-        name: ['nginx', '/root/nginx-modsecurity3-centos7-3.0.3-2.x86_64.rpm']
+        name: ['nginx', 'GeoIP', '/root/nginx-modsecurity3-centos7-3.0.3-2.x86_64.rpm']
         state: present
     - name: Install Nimsoft robot
       yum:
@@ -70,7 +70,7 @@
         target: '/etc/nginx/modsec(/.*)?'
         setype: httpd_config_t
         state: present
-    - name: Reload Apache configs if files are changed
+    - name: Reload nginx if config files are changed
       service: name=nginx state=restarted enabled=yes
       when: item
       with_items:
