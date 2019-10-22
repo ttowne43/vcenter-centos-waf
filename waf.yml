@@ -114,3 +114,13 @@
         url: http://{{ inventory_hostname }}/zabbix/?exec=/bin/bash
         status_code: 403
       delegate_to: localhost
+    - name: Check that geoip allows *-ktsc-auto to connect
+      uri:
+        url: http://{{ inventory_hostname }}/testing/
+        status_code: 404
+      delegate_to: localhost
+    - name: Check that geoip blocks all but allowed to connect
+      uri:
+        url: http://{{ inventory_hostname }}/testing/
+        status_code: 403
+
