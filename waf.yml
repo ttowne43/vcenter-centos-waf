@@ -56,7 +56,7 @@
         owner: root
         group: root
         mode: 0644
-      register: files
+      register: modsecfiles
     - name: Copy nginx config file
       copy:
         src: files/nginx.conf
@@ -64,7 +64,19 @@
         owner: root
         group: root
         mode: 0644
-      register: files
+      register: conffiles
+    - name: Copy nginx cert files
+      copy:
+        src: "{{ item }}"
+        dest: /etc/nginx/
+        owner: root
+        group: root
+        mode: 0644
+      with_fileglob:
+          files/cert*
+      register: certfiles
+
+
     - name: Change selinux context value httpd_config_t
       sefcontext:
         target: '/etc/nginx/modsec(/.*)?'
@@ -74,8 +86,9 @@
       service: name=nginx state=restarted enabled=yes
       when: item
       with_items:
-#      - template.changed
-      - files.changed
+      - certfiles.changed
+      - conffiles.changed
+      - modsecfiles.changed
     - name: Check that you can connect /zabbix/
       uri:
         url: http://{{ inventory_hostname }}/zabbix/
