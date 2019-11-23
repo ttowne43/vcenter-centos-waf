@@ -32,7 +32,7 @@
           ssl                  on;
 
 
-      listen       192.168.251.8:443 ssl;
+      listen       ssl;
       server_name tornasapilum.keystone.softchoice.com;
       ssl_certificate /etc/nginx/ssl/Serinf.pem;
       ssl_certificate_key /etc/nginx/ssl/Serinf.pem;
@@ -46,8 +46,9 @@
 
     location / {
 #         include           /etc/nginx/naxsi.rules;
-       ModSecurityEnabled on;
-       ModSecurityConfig /etc/nginx/modsec/modsec_includes.conf;
+       modsecurity on;
+       modsecurity_rules_file /etc/nginx/modsec/main.conf;
+
        proxy_set_header X-Frame-Options SAMEORIGIN;
        proxy_set_header X-Content-Type-Options nosniff;
        proxy_set_header X-XSS-Protection "1; mode=block";
@@ -62,19 +63,6 @@
        proxy_hide_header 'x-frame-options';
        proxy_pass https://tor-nms-nasapi01.serinf.com;
 
-# GEOblocking
-       if ($allowed_country = yes) {
-       set $exclusions 1;
-       }
-
-
-       if ($exclusions = "0") {
-       return 403;
-
-       }
-       location /RequestDenied {
-       return 406;
-   }
 }
 }
 
